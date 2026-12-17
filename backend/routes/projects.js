@@ -39,7 +39,10 @@ function pick(body = {}) {
     out.tags = arr.map((t) => String(t).trim()).filter(Boolean).slice(0, 12);
   }
   if (body.category !== undefined) out.category = body.category === 'Tools & Apps' ? 'Tools & Apps' : 'Websites';
-  if (body.img !== undefined) out.img = String(body.img).trim().slice(0, 600);
+  if (body.img !== undefined) {
+    const raw = body.img == null ? '' : String(body.img).trim().slice(0, 600);
+    out.img = /^(null|undefined)$/i.test(raw) ? '' : raw;
+  }
   if (body.demo !== undefined) out.demo = String(body.demo).trim().slice(0, 400);
   if (body.github !== undefined) out.github = String(body.github).trim().slice(0, 400);
   if (body.placeholder !== undefined) out.placeholder = String(body.placeholder).trim().slice(0, 30);
@@ -53,7 +56,7 @@ const shape = (p) => ({
   desc: p.desc,
   tags: p.tags || [],
   category: p.category,
-  img: p.img || null,
+  img: !p.img || /^(null|undefined)$/i.test(String(p.img).trim()) ? null : String(p.img).trim(),
   demo: p.demo,
   github: p.github,
   placeholder: p.placeholder || '',
