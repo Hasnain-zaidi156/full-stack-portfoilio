@@ -263,7 +263,10 @@ export default function Home({ q = '', setQ }) {
       <footer className="footer">
         <div className="wrap footer-grid">
           <div className="footer-brand">
-            <a href="/#home" className="brand" onClick={(e) => go(e, 'home')}>hasnain zaidi<span>.</span></a>
+            <a href="/#home" className="brand brand-3d" onClick={(e) => go(e, 'home')} aria-label="Hasnain Zaidi home">
+              <img className="brand-logo" src="/images/logo.png" alt="Hasnain Zaidi logo" />
+              <span className="brand-word">Hasnain<span className="brand-dot">.</span></span>
+            </a>
             <p>Full stack developer building fast, thoughtful web experiences for businesses and people.</p>
             <a className="footer-fiverr" href={FIVERR} target="_blank" rel="noreferrer">fiverr.com/hasnain_zaidi08 <ArrowIcon /></a>
           </div>

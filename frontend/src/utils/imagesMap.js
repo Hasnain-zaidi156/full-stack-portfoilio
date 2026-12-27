@@ -10,6 +10,7 @@ export const IMAGES = {
   'achievement-7-memory': '/images/achievement-7-memory.jpg',
   'achievement-8-memory': '/images/achievement-8-memory.jpg',
   'achievement-9-memory': '/images/achievement-9-memory.jpg',
+  'logo': '/images/logo.png',
   'profile': '/images/profile.jpg',
   'project-1-online-universal-mart': '/images/project-1-online-universal-mart.jpg',
   'project-10-hdr-fawad-ahmed': '/images/project-10-hdr-fawad-ahmed.png',

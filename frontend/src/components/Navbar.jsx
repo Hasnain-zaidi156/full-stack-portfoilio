@@ -62,7 +62,10 @@ export default function Navbar({ q = '', setQ }) {
     <>
       <header className="site-header">
         <div className="header-inner">
-          <a href="/" className="brand" onClick={(e) => go(e, 'home')}>hasnain zaidi<span>.</span></a>
+          <a href="/" className="brand brand-3d" onClick={(e) => go(e, 'home')} aria-label="Hasnain Zaidi home">
+            <img className="brand-logo" src="/images/logo.png" alt="Hasnain Zaidi logo" />
+            <span className="brand-word">Hasnain<span className="brand-dot">.</span></span>
+          </a>
 
           <form className="nav-search" onSubmit={submit} role="search">
             <input
