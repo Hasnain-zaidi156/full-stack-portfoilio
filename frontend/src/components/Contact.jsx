@@ -6,8 +6,10 @@ const CALL = { show: '0310 2094550', link: 'tel:+923102094550' };
 const EMAIL = 'drhasnain953@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/hasnain-zaidi-93727a35a';
 const GITHUB = 'https://github.com/Hasnain-zaidi156';
+const FIVERR = 'https://www.fiverr.com/hasnain_zaidi08';
 
 const CARDS = [
+  { label: 'Fiverr', value: 'hasnain_zaidi08', href: FIVERR, ext: true },
   { label: 'WhatsApp', value: WHATSAPP.show, href: WHATSAPP.link, ext: true },
   { label: 'Call', value: CALL.show, href: CALL.link },
   { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
