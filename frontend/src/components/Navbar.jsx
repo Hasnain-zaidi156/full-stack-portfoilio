@@ -10,6 +10,7 @@ const LINKS = [
   ['contact', 'Contact'],
 ];
 const FIVERR = 'https://www.fiverr.com/hasnain_zaidi08';
+const WHATSAPP = 'https://wa.me/923273911082';
 
 const SearchIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -86,7 +87,7 @@ export default function Navbar({ q = '', setQ }) {
 
           <div className="nav-actions">
             <Link className="nav-text" to="/resume">Resume</Link>
-            <a className="btn-green nav-hire" href={FIVERR} target="_blank" rel="noreferrer">Hire Me</a>
+            <a className="btn-green nav-hire" href={WHATSAPP} target="_blank" rel="noreferrer">Hire Me</a>
             <button className="nav-icon search-toggle" type="button" aria-label="Search" aria-expanded={sOpen} onClick={toggleSearch}>
               <SearchIcon />
             </button>
@@ -118,7 +119,7 @@ export default function Navbar({ q = '', setQ }) {
             </a>
           ))}
           <Link className="m-link" to="/resume" onClick={() => setOpen(false)}>Resume<span aria-hidden="true">+</span></Link>
-          <a className="btn-green" href={FIVERR} target="_blank" rel="noreferrer">Hire Me on Fiverr</a>
+          <a className="btn-green" href={WHATSAPP} target="_blank" rel="noreferrer">Hire Me on WhatsApp</a>
         </div>
       )}
     </>

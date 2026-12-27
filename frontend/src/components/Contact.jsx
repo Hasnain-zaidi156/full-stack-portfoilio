@@ -25,11 +25,11 @@ export default function Contact() {
             <span className="eyebrow">Let&apos;s work together</span>
             <h2>Have a project in mind? <em>Let&apos;s make it happen.</em></h2>
             <p>
-              Need a website, a web app or a helping hand on an existing project? Send a message or order directly through Fiverr, and let&apos;s turn the idea into something real.
+              Need a website, a web app or a helping hand on an existing project? Send a message on WhatsApp and let&apos;s turn the idea into something real.
             </p>
             <div className="contact-cta-buttons">
-              <a className="btn-white" href={FIVERR} target="_blank" rel="noreferrer">Hire me on Fiverr →</a>
-              <a className="btn-ghost-light" href={WHATSAPP.href} target="_blank" rel="noreferrer">WhatsApp me</a>
+              <a className="btn-white" href={WHATSAPP.href} target="_blank" rel="noreferrer">Hire me on WhatsApp →</a>
+              <a className="btn-ghost-light" href={FIVERR} target="_blank" rel="noreferrer">Fiverr profile</a>
             </div>
             <p className="contact-location">{profile.address} · Available for new projects</p>
           </div>
