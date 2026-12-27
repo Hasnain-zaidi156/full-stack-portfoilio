@@ -1,7 +1,7 @@
-.resume-page {
-  background: #f1f1f1;
+﻿.resume-page {
+  background: #f5f5f5;
   min-height: 100vh;
-  padding: 110px 1rem 2rem;
+  padding: 108px 1rem 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -10,17 +10,19 @@
 .resume-download-btn {
   margin-bottom: 1.5rem;
   padding: 12px 28px;
-  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  background: #1dbf73;
   color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
+  border: 1px solid #1dbf73;
+  border-radius: 6px;
+  font-weight: 700;
   cursor: pointer;
   font-size: 0.95rem;
+  transition: background .2s, border-color .2s;
 }
 
 .resume-download-btn:hover {
-  opacity: 0.9;
+  background: #159a5b;
+  border-color: #159a5b;
 }
 
 .resume-sheet {
@@ -29,14 +31,14 @@
   background: #fff;
   display: grid;
   grid-template-columns: 1fr 2fr;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-  color: #1e293b;
-  font-family: 'Segoe UI', sans-serif;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  color: #404145;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 
 /* Sidebar */
 .resume-sidebar {
-  background: #1e2a3a;
+  background: #222325;
   color: #fff;
   padding: 2rem 1.5rem;
 }
@@ -81,8 +83,8 @@
 }
 
 .resume-block ul li::before {
-  content: "• ";
-  color: #38bdf8;
+  content: "â€¢ ";
+  color: #1dbf73;
 }
 
 /* Main */
@@ -98,7 +100,7 @@
 }
 
 .resume-role {
-  color: #475569;
+  color: #62646a;
   font-weight: 500;
   margin-bottom: 1.8rem;
 }
@@ -109,7 +111,7 @@
 
 .resume-main h2 {
   font-size: 1.1rem;
-  border-bottom: 2px solid #1e2a3a;
+  border-bottom: 2px solid #222325;
   padding-bottom: 4px;
   margin-bottom: 0.8rem;
 }
@@ -117,7 +119,7 @@
 .resume-main p {
   font-size: 0.88rem;
   line-height: 1.7;
-  color: #334155;
+  color: #404145;
 }
 
 .resume-item h4 {
@@ -127,14 +129,14 @@
 
 .resume-date {
   font-size: 0.78rem;
-  color: #64748b;
+  color: #74767e;
 }
 
 .resume-item ul {
   margin-top: 6px;
   padding-left: 1.1rem;
   font-size: 0.85rem;
-  color: #334155;
+  color: #404145;
   line-height: 1.6;
 }
 
@@ -151,6 +153,6 @@
 }
 
 .resume-project-link:hover {
-  color: #38bdf8;
+  color: #1dbf73;
   text-decoration: underline;
 }

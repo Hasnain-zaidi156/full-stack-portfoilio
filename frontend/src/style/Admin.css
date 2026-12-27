@@ -34,7 +34,7 @@
 .ad-rowbtns .ad-del{color:#d33}
 .filters .manage{margin-left:auto;padding:8px 18px;border:1px solid var(--line);border-radius:99px;font-size:14px}
 .filters .manage + .admin{margin-left:0}
-@media(hover:hover) and (pointer:fine){.ad select,.ad input[type=file]{cursor:none}}
+@media(hover:hover) and (pointer:fine){.ad select,.ad input[type=file]{cursor:pointer}}
 @media(max-width:640px){
   .ad-2,.ad-img{grid-template-columns:1fr}
   .ad-img img,.ad-noimg{width:100%}

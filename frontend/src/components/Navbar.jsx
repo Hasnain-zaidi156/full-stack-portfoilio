@@ -1,56 +1,123 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
-import { gsap, scrollToId } from '../utils/gsapSetup';
+import { scrollToId } from '../utils/gsapSetup';
 
-const LINKS = [['home', 'Home'], ['collection', 'Collection'], ['expertise', 'Expertise'], ['about', 'About'], ['memories', 'Memories'], ['contact', 'Contact']];
-const LOGO = 'https://i.ibb.co/tTbGDbLv/Untitled-design-1.png';
+const LINKS = [
+  ['collection', 'Services'],
+  ['expertise', 'Expertise'],
+  ['about', 'About'],
+  ['memories', 'Memories'],
+  ['contact', 'Contact'],
+];
+const FIVERR = 'https://www.fiverr.com/hasnain_zaidi08';
 
-export default function Navbar({ q, setQ }) {
+const SearchIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" />
+  </svg>
+);
+const MenuIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </svg>
+);
+const CloseIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <path d="m6 6 12 12M18 6 6 18" />
+  </svg>
+);
+
+export default function Navbar({ q = '', setQ }) {
   const [open, setOpen] = useState(false);
   const [sOpen, setSOpen] = useState(false);
-  const [theme, setTheme] = useState(() => { try { return localStorage.getItem('theme') || 'light'; } catch { return 'light'; } });
-  const mob = useRef(null), sInput = useRef(null);
-  const { pathname } = useLocation(), navigate = useNavigate();
-  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
+  useEffect(() => { setOpen(false); setSOpen(false); }, [pathname]);
 
   const go = (e, id) => {
-    e.preventDefault(); closeMenu();
-    if (pathname === '/') scrollToId(id); else navigate('/', { state: { scrollTo: id } });
+    e.preventDefault();
+    setOpen(false);
+    if (pathname === '/') scrollToId(id);
+    else navigate('/', { state: { scrollTo: id } });
   };
-  const closeMenu = () => {
-    if (!open) return; setOpen(false);
-    gsap.to(mob.current, { clipPath: 'circle(0% at 100% 0%)', duration: 0.5, ease: 'power3.in', onComplete: () => (mob.current.style.visibility = 'hidden') });
+
+  const submit = (e) => {
+    e.preventDefault();
+    setOpen(false);
+    setSOpen(false);
+    if (pathname === '/') scrollToId('collection');
+    else navigate('/', { state: { scrollTo: 'collection' } });
   };
-  const toggleMenu = () => {
-    if (open) return closeMenu();
-    setOpen(true); mob.current.style.visibility = 'visible';
-    gsap.timeline().to(mob.current, { clipPath: 'circle(150% at 100% 0%)', duration: 0.7, ease: 'power3.out' })
-      .from('#mobile a', { y: 40, opacity: 0, stagger: 0.07, ease: 'lux', duration: 0.6 }, '-=.3');
-  };
-  const flipTheme = () => { const n = theme === 'dark' ? 'light' : 'dark'; setTheme(n); try { localStorage.setItem('theme', n); } catch { /* ignore */ } };
+
+  const toggleMenu = () => { setSOpen(false); setOpen((v) => !v); };
+  const toggleSearch = () => { setOpen(false); setSOpen((v) => !v); };
 
   return (
     <>
-      <header className="nav">
-        <a href="/" className="logo" onClick={(e) => go(e, 'home')}>
-          <img src={LOGO} alt="" onError={(e) => (e.target.style.display = 'none')} />HASNAIN ZAIDI<sup>®</sup>
-        </a>
-        <nav className="links" aria-label="Main">
-          {LINKS.map(([id, t]) => <a key={id} href={`/#${id}`} onClick={(e) => go(e, id)}>{t}</a>)}
-        </nav>
-        <div className="actions">
-          <input id="search" ref={sInput} className={sOpen ? 'open' : ''} type="search" value={q}
-            onChange={(e) => setQ(e.target.value)} placeholder="Search skills & projects" aria-label="Search" />
-          <button className="icon" aria-label="Search" onClick={() => { setSOpen(!sOpen); setTimeout(() => sInput.current?.focus(), 50); }}>⌕</button>
-          <button className="icon" aria-label="Toggle theme" onClick={flipTheme}>◐</button>
-          <a href="/#contact" className="btn dark mag" id="hire" onClick={(e) => go(e, 'contact')}>Hire Me</a>
-          <button className="icon burger" aria-label="Menu" aria-expanded={open} onClick={toggleMenu}>☰</button>
+      <header className="site-header">
+        <div className="header-inner">
+          <a href="/" className="brand" onClick={(e) => go(e, 'home')}>hasnain zaidi<span>.</span></a>
+
+          <form className="nav-search" onSubmit={submit} role="search">
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ?.(e.target.value)}
+              placeholder="What service are you looking for today?"
+              aria-label="Search services and projects"
+            />
+            <button type="submit" aria-label="Search"><SearchIcon /></button>
+          </form>
+
+          <nav className="nav-links" aria-label="Main">
+            {LINKS.map(([id, label]) => (
+              <a key={id} href={`/#${id}`} onClick={(e) => go(e, id)}>{label}</a>
+            ))}
+          </nav>
+
+          <div className="nav-actions">
+            <Link className="nav-text" to="/resume">Resume</Link>
+            <a className="btn-green nav-hire" href={FIVERR} target="_blank" rel="noreferrer">Hire Me</a>
+            <button className="nav-icon search-toggle" type="button" aria-label="Search" aria-expanded={sOpen} onClick={toggleSearch}>
+              <SearchIcon />
+            </button>
+            <button className="nav-icon burger" type="button" aria-label={open ? 'Close menu' : 'Menu'} aria-expanded={open} onClick={toggleMenu}>
+              {open ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
+        </div>
+
+        <div className={`mobile-search${sOpen ? ' open' : ''}`}>
+          <form onSubmit={submit} role="search">
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ?.(e.target.value)}
+              placeholder="Search services and projects"
+              aria-label="Search services and projects"
+            />
+            <button type="submit" aria-label="Search"><SearchIcon /></button>
+          </form>
         </div>
       </header>
-      <div className="mobile" id="mobile" ref={mob}>
-        {LINKS.map(([id, t]) => <a key={id} href={`/#${id}`} onClick={(e) => go(e, id)}>{t}</a>)}
-        <Link to="/resume" onClick={closeMenu}>Resume</Link>
-      </div>
+
+      {open && (
+        <div className="mobile-panel" id="mobile-menu">
+          {LINKS.map(([id, label]) => (
+            <a key={id} className="m-link" href={`/#${id}`} onClick={(e) => go(e, id)}>
+              {label}<span aria-hidden="true">+</span>
+            </a>
+          ))}
+          <Link className="m-link" to="/resume" onClick={() => setOpen(false)}>Resume<span aria-hidden="true">+</span></Link>
+          <a className="btn-green" href={FIVERR} target="_blank" rel="noreferrer">Hire Me on Fiverr</a>
+        </div>
+      )}
     </>
   );
 }

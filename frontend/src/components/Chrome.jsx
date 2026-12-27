@@ -33,7 +33,7 @@ export default function Chrome() {
       <div className="cursor" aria-hidden="true" />
       <div className="progress" aria-hidden="true" />
       <button id="top" aria-label="Back to top"
-        onClick={() => gsap.to(window, { scrollTo: 0, duration: reduceMotion() ? 0 : 1, ease: 'lux' })}>↑</button>
+        onClick={() => gsap.to(window, { scrollTo: 0, duration: reduceMotion() ? 0 : 1, ease: 'lux' })}>&uarr;</button>
     </>
   );
 }

@@ -16,10 +16,10 @@ export default function App() {
       <Chrome />
       <Navbar q={q} setQ={setQ} />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home q={q} setQ={setQ} />} />
         <Route path="/resume" element={<Resume />} />
         <Route path="/admin" element={<Admin />} />
-        <Route path="*" element={<Home />} />
+        <Route path="*" element={<Home q={q} setQ={setQ} />} />
       </Routes>
     </SearchCtx.Provider>
   );
