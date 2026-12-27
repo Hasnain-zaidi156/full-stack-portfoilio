@@ -1,8 +1,8 @@
 import { profile } from '../data/portfolioData';
 
 const FIVERR = 'https://www.fiverr.com/hasnain_zaidi08';
-const WHATSAPP = { label: 'WhatsApp', value: '0327 3911082', href: 'https://wa.me/923273911082', ext: true, short: 'Wa' };
-const CALL = { label: 'Call', value: '0310 2094550', href: 'tel:+923102094550', short: 'Ca' };
+const WHATSAPP = { label: 'WhatsApp', value: '0310 2094550', href: 'https://wa.me/923102094550', ext: true, short: 'Wa' };
+const CALL = { label: 'Call', value: '0327 3911082', href: 'tel:+923273911082', short: 'Ca' };
 const EMAIL = 'drhasnain953@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/hasnain-zaidi-93727a35a';
 const GITHUB = 'https://github.com/Hasnain-zaidi156';

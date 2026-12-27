@@ -10,7 +10,7 @@ const LINKS = [
   ['contact', 'Contact'],
 ];
 const FIVERR = 'https://www.fiverr.com/hasnain_zaidi08';
-const WHATSAPP = 'https://wa.me/923273911082';
+const WHATSAPP = 'https://wa.me/923102094550';
 
 const SearchIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

@@ -1,4 +1,4 @@
-import '../style/About.css';
+﻿import '../style/About.css';
 import '../style/Contact.css';
 import { IconMail } from '../components/Icons';
 
@@ -42,12 +42,12 @@ export default function Contact() {
             </div>
             <div className="c-info">
               <strong>Phone</strong>
-              <span>WhatsApp: 0327 3911082 · Call: 0310 2094550</span>
+              <span>WhatsApp: 0310 2094550 - Call: 0327 3911082</span>
               <div className="c-actions">
-                <a href="https://wa.me/923273911082" target="_blank" rel="noreferrer" className="c-btn">
+                <a href="https://wa.me/923102094550" target="_blank" rel="noreferrer" className="c-btn">
                   <img src="https://cdn-icons-png.flaticon.com/128/4423/4423697.png" alt="" /> WhatsApp
                 </a>
-                <a href="tel:+923102094550" className="c-btn">
+                <a href="tel:+923273911082" className="c-btn">
                   <img src="https://cdn-icons-png.flaticon.com/128/16076/16076069.png" alt="" /> Call
                 </a>
               </div>
@@ -101,19 +101,21 @@ export default function Contact() {
               <div className="soc-handle">drhasnain953@gmail.com</div>
             </div>
           </a>
-          <a href="https://wa.me/923273911082" target="_blank" rel="noreferrer" className="soc-card">
+          <a href="https://wa.me/923102094550" target="_blank" rel="noreferrer" className="soc-card">
             <img src="https://cdn-icons-png.flaticon.com/128/4423/4423697.png" alt="WhatsApp" />
             <div>
               <div className="soc-label">WhatsApp</div>
-              <div className="soc-handle">0327 3911082</div>
+              <div className="soc-handle">0310 2094550</div>
             </div>
           </a>
         </div>
       </main>
 
       <footer>
-        <p>Designed &amp; Built by <span>Hasnain Zaidi</span> — Full Stack Developer</p>
+        <p>Designed &amp; Built by <span>Hasnain Zaidi</span> â€” Full Stack Developer</p>
       </footer>
     </>
   );
 }
+
+

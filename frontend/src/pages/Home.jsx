@@ -9,7 +9,7 @@ import Memories from '../components/Memories';
 import Contact from '../components/Contact';
 
 const FIVERR = 'https://www.fiverr.com/hasnain_zaidi08';
-const WHATSAPP = 'https://wa.me/923273911082';
+const WHATSAPP = 'https://wa.me/923102094550';
 const POPULAR = ['E-commerce', 'Restaurant', 'Clinic', 'JavaScript', 'Todo'];
 
 const VALUE_CARDS = [
