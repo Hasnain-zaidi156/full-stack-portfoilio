@@ -4,6 +4,7 @@ import { gsap, scrollToId } from '../utils/gsapSetup';
 import { profile, experience, education, projects, skills, achievements } from '../data/portfolioData';
 import { downloadResumePdf } from '../utils/generateResumePdf';
 import Collection from '../components/Collection';
+import MarketplaceSections from '../components/MarketplaceSections';
 import Skills from '../components/Skills';
 import Memories from '../components/Memories';
 import Contact from '../components/Contact';
@@ -159,6 +160,8 @@ export default function Home({ q = '', setQ }) {
 
         <Collection />
 
+        <MarketplaceSections />
+
         <section className="value-section">
           <div className="wrap">
             <div className="section-head center">
@@ -274,6 +277,8 @@ export default function Home({ q = '', setQ }) {
           <div className="footer-col">
             <h4>Explore</h4>
             <a href="#collection" onClick={(e) => go(e, 'collection')}>Services</a>
+            <a href="#freelancer" onClick={(e) => go(e, 'freelancer')}>Freelancer</a>
+            <a href="#fiverr" onClick={(e) => go(e, 'fiverr')}>Fiverr</a>
             <a href="#expertise" onClick={(e) => go(e, 'expertise')}>Expertise</a>
             <a href="#about" onClick={(e) => go(e, 'about')}>About</a>
             <a href="#memories" onClick={(e) => go(e, 'memories')}>Memories</a>
@@ -288,6 +293,7 @@ export default function Home({ q = '', setQ }) {
           </div>
           <div className="footer-col">
             <h4>Connect</h4>
+            <a href="https://www.freelancer.com/u/hasnaindev08" target="_blank" rel="noreferrer">Freelancer</a>
             <a href={FIVERR} target="_blank" rel="noreferrer">Fiverr</a>
             <a href="https://www.linkedin.com/in/hasnain-zaidi-93727a35a" target="_blank" rel="noreferrer">LinkedIn</a>
             <a href="https://github.com/Hasnain-zaidi156" target="_blank" rel="noreferrer">GitHub</a>

@@ -4,6 +4,8 @@ import { scrollToId } from '../utils/gsapSetup';
 
 const LINKS = [
   ['collection', 'Services'],
+  ['freelancer', 'Freelancer'],
+  ['fiverr', 'Fiverr'],
   ['expertise', 'Expertise'],
   ['about', 'About'],
   ['memories', 'Memories'],
