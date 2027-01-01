@@ -37,10 +37,17 @@ function FreelancerSection() {
         </div>
 
         <div className="market-grid market-grid-four">
-          {freelancerServices.map((service) => (
+          {freelancerServices.map((service, index) => (
             <a className="market-card" href={service.url} target="_blank" rel="noreferrer" key={service.title}>
               <div className="market-media market-media-freelancer">
-                <img src={service.image} alt={service.title} loading="lazy" width="1200" height="900" />
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  width="1200"
+                  height="900"
+                />
               </div>
               <div className="market-body">
                 <h3>{service.title}</h3>
@@ -81,10 +88,17 @@ function FiverrSection() {
         </div>
 
         <div className="market-grid market-grid-four">
-          {fiverrGigs.map((gig) => (
+          {fiverrGigs.map((gig, index) => (
             <a className="market-card" href={gig.url} target="_blank" rel="noreferrer" key={gig.title}>
               <div className="market-media market-media-fiverr">
-                <img src={gig.image} alt={gig.title} loading="lazy" width="1280" height="769" />
+                <img
+                  src={gig.image}
+                  alt={gig.title}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  width="1280"
+                  height="769"
+                />
               </div>
               <div className="market-body">
                 <h3>{gig.title}</h3>

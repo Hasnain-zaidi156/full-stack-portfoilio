@@ -75,7 +75,7 @@ export default function Navbar({ q = '', setQ }) {
               type="search"
               value={q}
               onChange={(e) => setQ?.(e.target.value)}
-              placeholder="What service are you looking for today?"
+              placeholder="Search services..."
               aria-label="Search services and projects"
             />
             <button type="submit" aria-label="Search"><SearchIcon /></button>
