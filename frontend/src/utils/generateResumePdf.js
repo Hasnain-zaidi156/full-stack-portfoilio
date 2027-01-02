@@ -1,5 +1,11 @@
 import { jsPDF } from 'jspdf';
 import { profile, skills, hobbies, experience, education, achievements } from '../data/portfolioData';
+import {
+    FREELANCER_PROFILE,
+    FIVERR_PROFILE,
+    freelancerServices,
+    fiverrGigs,
+} from '../data/marketplaceData';
 import { getProjects } from './useProjects';
 
 // The 4 actual certificates (rest of the achievements array is just
@@ -261,6 +267,81 @@ const buildPdf = async () => {
         pdf.setTextColor(100, 116, 139);
         pdf.text(ed.place, mx, my);
         my += 9;
+    });
+
+    // ---------- Marketplace links page ----------
+    pdf.addPage();
+    pdf.setTextColor(30, 41, 59);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(16);
+    pdf.text('Freelance Marketplace Links', 14, 20);
+    pdf.setDrawColor(30, 42, 58);
+    pdf.setLineWidth(0.6);
+    pdf.line(14, 23, pageW - 14, 23);
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8.5);
+    pdf.setTextColor(100, 116, 139);
+    pdf.text('Click any profile, service or gig title to open the live page.', 14, 29);
+
+    let linkY = 37;
+    const linkX = 14;
+    const linkTextX = 18;
+    const linkTextWidth = pageW - 14 - linkTextX - 4;
+
+    const ensureLinkSpace = (neededHeight) => {
+        if (linkY + neededHeight > pageH - 14) {
+            pdf.addPage();
+            linkY = 20;
+        }
+    };
+
+    const marketplacePdfHeading = (title) => {
+        ensureLinkSpace(13);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(12);
+        pdf.setTextColor(30, 41, 59);
+        pdf.text(title, linkX, linkY);
+        linkY += 7;
+    };
+
+    const marketplaceProfileLink = (label, url) => {
+        ensureLinkSpace(8);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(8.5);
+        pdf.setTextColor(21, 128, 61);
+        pdf.textWithLink(label, linkX, linkY, { url });
+        linkY += 7;
+    };
+
+    const marketplaceItemLink = (label, url) => {
+        const lines = pdf.splitTextToSize(label, linkTextWidth);
+        const blockHeight = lines.length * 4.8 + 2.4;
+        ensureLinkSpace(blockHeight);
+
+        lines.forEach((line) => {
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(8.2);
+            pdf.setTextColor(100, 116, 139);
+            pdf.text('•', linkX, linkY);
+            pdf.setTextColor(29, 78, 216);
+            pdf.textWithLink(line, linkTextX, linkY, { url });
+            linkY += 4.8;
+        });
+        linkY += 2.4;
+    };
+
+    marketplacePdfHeading('Freelancer.com services');
+    marketplaceProfileLink('Open Freelancer profile: freelancer.com/u/hasnaindev08', FREELANCER_PROFILE);
+    freelancerServices.forEach((service) => {
+        marketplaceItemLink(`${service.title} — ${service.price}`, service.url);
+    });
+
+    linkY += 3;
+    marketplacePdfHeading('Fiverr gigs');
+    marketplaceProfileLink('Open Fiverr profile: fiverr.com/hasnain_zaidi08', FIVERR_PROFILE);
+    fiverrGigs.forEach((gig) => {
+        marketplaceItemLink(gig.title, gig.url);
     });
 
     // ---------- Certificates page ----------

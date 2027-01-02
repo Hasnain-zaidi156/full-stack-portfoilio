@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
 import '../style/Resume.css';
 import { profile, skills, hobbies, experience, education } from '../data/portfolioData';
+import {
+    FREELANCER_PROFILE,
+    FIVERR_PROFILE,
+    freelancerServices,
+    fiverrGigs,
+} from '../data/marketplaceData';
 import { useProjects } from '../utils/useProjects';
 import { downloadResumePdf } from '../utils/generateResumePdf';
 import { IconDownload } from '../components/Icons';
@@ -109,6 +115,48 @@ export default function Resume() {
                                 <span className="resume-date">{ed.place}</span>
                             </div>
                         ))}
+                    </section>
+
+                    <section className="resume-marketplaces">
+                        <h2>Freelance Marketplace Links</h2>
+
+                        <div className="resume-market-group">
+                            <div className="resume-market-heading">
+                                <h3>Freelancer.com services</h3>
+                                <a href={FREELANCER_PROFILE} target="_blank" rel="noreferrer">
+                                    View Freelancer profile ↗
+                                </a>
+                            </div>
+                            <ul className="resume-market-list">
+                                {freelancerServices.map((service) => (
+                                    <li key={service.url}>
+                                        <a href={service.url} target="_blank" rel="noreferrer">
+                                            <span>{service.title}</span>
+                                            <b>{service.price}</b>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="resume-market-group">
+                            <div className="resume-market-heading">
+                                <h3>Fiverr gigs</h3>
+                                <a href={FIVERR_PROFILE} target="_blank" rel="noreferrer">
+                                    View Fiverr profile ↗
+                                </a>
+                            </div>
+                            <ul className="resume-market-list">
+                                {fiverrGigs.map((gig) => (
+                                    <li key={gig.url}>
+                                        <a href={gig.url} target="_blank" rel="noreferrer">
+                                            <span>{gig.title}</span>
+                                            <b>View gig ↗</b>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </section>
                 </main>
             </div>
